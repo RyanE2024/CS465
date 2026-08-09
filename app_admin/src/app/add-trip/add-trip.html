@@ -1,0 +1,82 @@
+<div class="row justify-content-center">
+  <div class="col-md-6">
+
+    <h2 class="text-center mb-4">Add Trip</h2>
+
+    <form *ngIf="addForm" [formGroup]="addForm" (ngSubmit)="onSubmit()">
+
+      <div class="mb-3">
+        <label class="form-label">Code</label>
+        <input
+          type="text"
+          class="form-control"
+          formControlName="code">
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Name</label>
+        <input
+          type="text"
+          class="form-control"
+          formControlName="name">
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Length</label>
+        <input
+          type="text"
+          class="form-control"
+          formControlName="length">
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Start Date</label>
+        <input
+          type="date"
+          class="form-control"
+          formControlName="start">
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Resort</label>
+        <input
+          type="text"
+          class="form-control"
+          formControlName="resort">
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Price Per Person</label>
+        <input
+          type="text"
+          class="form-control"
+          formControlName="perPerson">
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Image</label>
+        <input
+          type="text"
+          class="form-control"
+          formControlName="image">
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Description</label>
+        <textarea
+          class="form-control"
+          rows="5"
+          formControlName="description">
+        </textarea>
+      </div>
+
+      <button
+        type="submit"
+        class="btn btn-primary">
+        Add Trip
+      </button>
+
+    </form>
+
+  </div>
+</div>

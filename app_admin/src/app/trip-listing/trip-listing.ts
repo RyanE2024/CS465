@@ -1,0 +1,67 @@
+import {
+  ChangeDetectorRef,
+  Component,
+  OnInit
+} from '@angular/core';
+
+import { CommonModule } from '@angular/common';
+import { Router } from '@angular/router';
+
+import { TripCard } from '../trip-card/trip-card';
+import { TripData } from '../services/trip-data';
+import { Trip } from '../models/trip';
+
+@Component({
+  selector: 'app-trip-listing',
+  standalone: true,
+  imports: [CommonModule, TripCard],
+  templateUrl: './trip-listing.html',
+  styleUrl: './trip-listing.css',
+  providers: [TripData]
+})
+export class TripListing implements OnInit {
+
+  trips: Trip[] = [];
+  message: string = '';
+
+  constructor(
+    private tripDataService: TripData,
+    private changeDetectorRef: ChangeDetectorRef,
+    private router: Router
+  ) {
+    console.log('trip-listing constructor');
+  }
+
+  public addTrip(): void {
+    this.router.navigate(['add-trip']);
+  }
+
+  private getTrips(): void {
+    this.tripDataService.getTrips()
+      .subscribe({
+        next: (value: Trip[]) => {
+          this.trips = value;
+
+          if (value.length > 0) {
+            this.message =
+              'There are ' + value.length + ' trips available.';
+          } else {
+            this.message =
+              'There were no trips retrieved from the database.';
+          }
+
+          console.log(this.message);
+
+          this.changeDetectorRef.markForCheck();
+        },
+        error: (error: any) => {
+          console.log('Error: ' + error);
+        }
+      });
+  }
+
+  ngOnInit(): void {
+    console.log('ngOnInit');
+    this.getTrips();
+  }
+}
