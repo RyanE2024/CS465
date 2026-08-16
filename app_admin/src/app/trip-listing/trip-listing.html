@@ -1,17 +1,25 @@
 <div class="container mt-4">
 
-  <div class="mb-3">
+  <div
+    class="mb-3"
+    *ngIf="isLoggedIn()">
+
     <button
       type="button"
       class="btn btn-info"
       (click)="addTrip()">
       Add Trip
     </button>
+
   </div>
 
   <div class="row">
-    <div class="col-md-4 mb-4" *ngFor="let trip of trips">
+    <div
+      class="col-md-4 mb-4"
+      *ngFor="let trip of trips">
+
       <app-trip-card [trip]="trip"></app-trip-card>
+
     </div>
   </div>
 

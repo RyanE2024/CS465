@@ -8,6 +8,7 @@ import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 
 import { Trip } from '../models/trip';
+import { Authentication } from '../services/authentication';
 
 @Component({
   selector: 'app-trip-card',
@@ -21,7 +22,8 @@ export class TripCard implements OnInit {
   @Input() trip!: Trip;
 
   constructor(
-    private router: Router
+    private router: Router,
+    private authenticationService: Authentication
   ) {}
 
   ngOnInit(): void {}
@@ -34,5 +36,9 @@ export class TripCard implements OnInit {
     );
 
     this.router.navigate(['edit-trip']);
+  }
+
+  public isLoggedIn(): boolean {
+    return this.authenticationService.isLoggedIn();
   }
 }
